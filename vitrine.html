@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstração de Vitrine — DB Criativa</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; overflow: hidden;
+      font-family: 'Lato', sans-serif;
+      background: #120800; color: #F9F5EE;
+    }
+
+    :root {
+      --gold:        #C9A55A;
+      --gold-light:  #E2C07A;
+      --gold-border: rgba(201,165,90,0.22);
+      --espresso:    #120800;
+      --ivory:       #F9F5EE;
+      --ivory-muted: rgba(249,245,238,0.62);
+      --header-h:    80px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      background: rgba(18,8,0,0.98);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .header-inner {
+      height: 100%; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+      max-width: 1180px; margin: 0 auto; padding: 0 28px;
+    }
+    .header-logo img { height: 54px; width: auto; object-fit: contain; }
+    .nav { display: flex; align-items: center; gap: 2px; }
+    .nav a {
+      color: var(--ivory-muted); font-size: 0.82rem; font-weight: 400;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 7px 14px; border-radius: 2px; transition: color 0.2s;
+    }
+    .nav a:hover { color: var(--gold); }
+    .nav a.active { color: var(--gold); }
+    .header-cta { flex-shrink: 0; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px; border-radius: 2px;
+      font-size: 0.86rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      background: var(--gold); color: var(--espresso);
+      border: 1.5px solid var(--gold); transition: background 0.22s, border-color 0.22s;
+    }
+    .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+    /* HAMBURGER */
+    .menu-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .menu-toggle span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--ivory); border-radius: 2px; transition: all 0.3s;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: var(--header-h); left: 0; right: 0;
+      background: #130900; border-bottom: 1px solid var(--gold-border);
+      padding: 16px 24px 28px; flex-direction: column; gap: 2px;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--ivory-muted); padding: 14px 0;
+      border-bottom: 1px solid rgba(201,165,90,0.1);
+      font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.mm-active { color: var(--gold); }
+
+    /* ===== IFRAME ===== */
+    #vitrine-wrapper {
+      position: fixed;
+      top: var(--header-h); left: 0; right: 0; bottom: 0;
+    }
+    #vitrine-iframe {
+      width: 100%; height: 100%;
+      border: none; display: block;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav, .header-cta { display: none; }
+      .menu-toggle { display: flex; }
+      .header-inner { padding: 0 20px; }
+      .header-logo img { height: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo" aria-label="DB Criativa — voltar ao site">
+      <img src="logo.png" alt="DB Criativa">
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#produtos">Produtos</a>
+      <a href="index.html#empresa">Empresa</a>
+      <a href="index.html#contato">Contato</a>
+      <a href="vitrine.html" class="active">Vitrine</a>
+    </nav>
+    <div class="header-cta">
+      <a href="https://wa.me/55XXXXXXXXXXX" class="btn-gold">Solicitar orçamento</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MENU MOBILE -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <a href="index.html#inicio">Início</a>
+  <a href="index.html#sobre">Sobre</a>
+  <a href="index.html#produtos">Produtos</a>
+  <a href="index.html#empresa">Empresa</a>
+  <a href="index.html#contato">Contato</a>
+  <a href="vitrine.html" class="mm-active">Vitrine</a>
+</nav>
+
+<!-- ===== IFRAME ===== -->
+<div id="vitrine-wrapper">
+  <iframe
+    id="vitrine-iframe"
+    src="https://dbcriativa.egestor.com.br/vitrine/"
+    title="Vitrine DB Criativa"
+    allow="fullscreen"
+  ></iframe>
+</div>
+
+<script>
+  // Menu mobile
+  const toggle = document.getElementById('menuToggle');
+  const menu   = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    toggle.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Ajuste dinâmico de altura ao redimensionar
+  function adjustIframe() {
+    const headerH = 80;
+    document.getElementById('vitrine-wrapper').style.top = headerH + 'px';
+  }
+  window.addEventListener('resize', adjustIframe, { passive: true });
+</script>
+</body>
+</html>
